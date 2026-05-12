@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frases com Imagens</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .card {
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            max-width: 400px;
+            text-align: center;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Frases Inspiradoras</h1>
+    <div class="card">
+        <img id="image" src="" alt="Imagem">
+        <p id="phrase"></p>
+        <button onclick="nextPhrase()">Próxima Frase</button>
+    </div>
+
+    <script>
+        const phrases = [
+            { text: "A vida é curta, sorria enquanto você ainda tem dentes.", img: "https://via.placeholder.com/400x200?text=Vida+Curta" },
+            { text: "O sucesso é a soma de pequenos esforços repetidos dia após dia.", img: "https://via.placeholder.com/400x200?text=Sucesso" },
+            { text: "Acredite em si mesmo e todo o resto virá naturalmente.", img: "https://via.placeholder.com/400x200?text=Acredite" },
+            { text: "A jornada de mil milhas começa com um único passo.", img: "https://via.placeholder.com/400x200?text=Jornada" }
+        ];
+
+        let currentIndex = 0;
+
+        function showPhrase(index) {
+            const phraseElement = document.getElementById('phrase');
+            const imageElement = document.getElementById('image');
+            phraseElement.textContent = phrases[index].text;
+            imageElement.src = phrases[index].img;
+        }
+
+        function nextPhrase() {
+            currentIndex = (currentIndex + 1) % phrases.length;
+            showPhrase(currentIndex);
+        }
+
+        // Mostra a primeira frase ao carregar a página
+        showPhrase(currentIndex);
+    </script>
+</body>
+</html>
